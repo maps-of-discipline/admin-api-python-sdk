@@ -141,6 +141,7 @@ user_by_id = api.send(api.users.get_by_id(user.id))
 `FullUser` — `FullNaturalUser | FullOrganizationalUser` (поле `kind`).
 `UserPermissions` — `dict[str, list[Scope]]`.
 `Scope` — `UnitScopeResponse` (`type="unit"`, `unit_id`) или `UnitTypeScopeResponse` (`type="unit_type"`, `unit_type_id`).
+`UnitId` — UUID в прежних версиях Admin API или строковый код подразделения, например `F-FIT`. Идентификаторы типов подразделений по-прежнему UUID.
 
 Модели пользователя и permissions определены вручную в `admin_api.api.users.schemas`.
 Для поиска передайте `UserGetByFiltersRequest`, например `UserGetByFiltersRequest(email="user@example.com")`.

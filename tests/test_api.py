@@ -59,6 +59,27 @@ def test_send_get_me_and_permissions():
     assert permissions["user.update"][0] == UnitScopeResponse(id=SCOPE_ID, unit_id=UNIT_ID)
 
 
+def test_send_get_me_and_permissions_with_semantic_unit_ids():
+    unit = {**ME_PAYLOAD["units"][0], "id": "F-FIT"}
+    payload = {**ME_PAYLOAD, "units": [unit]}
+    permissions = {
+        **PERMISSIONS_PAYLOAD,
+        "user.update": [{**PERMISSIONS_PAYLOAD["user.update"][0], "unit_id": "F-FIT"}],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=payload if request.url.path.endswith("/me") else permissions)
+
+    with SyncApi("http://admin-api.local", token="tok", transport=httpx.MockTransport(handler)) as api:
+        user = api.send(api.users.get_me())
+        result = api.send(api.users.get_permissions(service_name="cabinet"))
+
+    assert isinstance(user, FullOrganizationalUser)
+    assert user.units[0].id == "F-FIT"
+    assert result["user.update"][0] == UnitScopeResponse(id=SCOPE_ID, unit_id="F-FIT")
+    assert result["user.read"] == []
+
+
 def test_users_get_by_id_parses_natural_user_and_account():
     payload = {
         **ME_PAYLOAD,
