@@ -5,7 +5,7 @@ from uuid import UUID
 from pydantic import TypeAdapter
 
 from admin_api.api.request import Operation
-from admin_api.api.units.schemas import UnitGet, UnitResponse, UnitTreeResponse
+from admin_api.api.units.schemas import UnitGet, UnitId, UnitResponse, UnitTreeResponse
 
 
 class Units:
@@ -14,7 +14,7 @@ class Units:
         *,
         flat: bool = False,
         max_depth: int | None = None,
-        root_id: UUID | None = None,
+        root_id: UnitId | None = None,
         search: str | None = None,
         type_ids: list[UUID] | None = None,
     ) -> Operation[list[UnitResponse] | list[UnitTreeResponse]]:

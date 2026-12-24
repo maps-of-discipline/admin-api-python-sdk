@@ -5,10 +5,12 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from admin_api.api.units.schemas import UnitId
+
 
 class UnitScopeItem(BaseModel):
     type: Literal["unit"] = "unit"
-    unit_id: UUID
+    unit_id: UnitId
 
 
 class UnitTypeScopeItem(BaseModel):

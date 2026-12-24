@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+
+UnitCode = Annotated[str, StringConstraints(max_length=15, pattern=r"^[A-Z]-[A-Z0-9]+(-[A-Z0-9]+)*$")]
+UnitId = UUID | UnitCode
 
 
 class UnitType(BaseModel):
@@ -11,7 +15,7 @@ class UnitType(BaseModel):
 
 
 class ShortUnit(BaseModel):
-    id: UUID
+    id: UnitId
     title: str
     type: UnitType
 
@@ -19,7 +23,7 @@ class ShortUnit(BaseModel):
 class UnitGet(BaseModel):
     flat: bool = False
     max_depth: int | None = Field(default=None, ge=1)
-    root_id: UUID | None = None
+    root_id: UnitId | None = None
     search: str | None = Field(default=None, min_length=2)
     type_ids: list[UUID] = Field(default_factory=list)
 
@@ -31,10 +35,10 @@ class UnitGet(BaseModel):
 
 
 class UnitResponse(BaseModel):
-    id: UUID
+    id: UnitId
     title: str
     type: UnitType | None
-    parent_unit_id: UUID | None
+    parent_unit_id: UnitId | None
     has_children: bool
 
 
